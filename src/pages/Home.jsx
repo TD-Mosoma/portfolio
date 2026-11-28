@@ -75,7 +75,7 @@ function Home() {
             <Link to="/contact" className="btn btn--outline">
               Contact Me
             </Link>
-            <a href="/Tebogo_Mosoma_CV_Updated.pdf" download className="btn btn--ghost">
+            <a href="/Tebogo_Mosoma_CV_updated.pdf" download className="btn btn--ghost">
               ⬇ Download CV
             </a>
           </div>
