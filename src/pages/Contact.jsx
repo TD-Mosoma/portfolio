@@ -1,28 +1,73 @@
 import { useState } from 'react'
-import profilePhoto from '../assets/profile-4.jpeg'
+import profilePhoto from '../assets/profile-2.jpeg'
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/tebogodanny19@gmail.com'
 
 const contactLinks = [
   {
-    icon: '✉️',
+    icon: 'email',
     label: 'Email',
     value: 'tebogodanny19@gmail.com',
     href: 'mailto:tebogodanny19@gmail.com',
   },
   {
-    icon: '💼',
+    icon: 'linkedin',
     label: 'LinkedIn',
     value: 'linkedin.com/in/tebogo-mosoma',
     href: 'https://www.linkedin.com/in/tebogo-mosoma-bb9b02351',
   },
   {
-    icon: '💻',
+    icon: 'github',
     label: 'GitHub',
     value: 'github.com/TD-Mosoma',
     href: 'https://github.com/TD-Mosoma',
   },
 ]
+
+function ContactIcon({ type }) {
+  if (type === 'github') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.29-.5-1.42.11-2.95 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+        />
+      </svg>
+    )
+  }
+
+  if (type === 'linkedin') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.68V9h3.44v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0Z"
+        />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+        d="M3 5.5h18v13H3z"
+      />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+        d="m3.5 6 8.5 7 8.5-7"
+      />
+    </svg>
+  )
+}
 
 function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -94,7 +139,9 @@ function Contact() {
                 rel="noopener noreferrer"
                 className="ct__link"
               >
-                <span className="ct__link-icon">{link.icon}</span>
+                <span className="ct__link-icon">
+                  <ContactIcon type={link.icon} />
+                </span>
                 <span className="ct__link-text">
                   <span className="ct__link-label">{link.label}</span>
                   <span className="ct__link-value">{link.value}</span>

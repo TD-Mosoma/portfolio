@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import profilePhoto from '../assets/profile-2.jpeg'
+import profilePhoto from '../assets/profile-4-cutout.png'
 
 const highlights = [
   {
