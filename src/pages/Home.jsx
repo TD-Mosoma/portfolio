@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import profilePhoto from '../assets/profile-4-cutout.png'
 const highlights = [
@@ -27,6 +27,29 @@ const highlights = [
     text: 'Maintaining an 82% average while mentoring first and second year students as an Academic Mentor.',
   },
 ]
+const testimonials = [
+  {
+    quote:
+      'I have known Tebogo for three years as both a friend and classmate; as our final-year project team leader. His leadership and teamwork demonstrated across multiple hackathons make him a reliable hire who can bring a team together to deliver results.',
+    name: 'Benjamin M',
+  },
+  {
+    quote:
+      'I had the pleasure of working with Tebogo, a hardworking, ambitious, and highly dedicated professional whose attention to detail, initiative, supportive teamwork, and passion for technology make him a valuable asset to any team.',
+    name: 'Unathi M',
+  },
+  {
+    quote:
+      'Working with Tebogo has been a genuinely great experience; he brings strong problem-solving skills, initiative, adaptability, and a collaborative mindset that consistently helps a team move forward and deliver results.',
+    name: 'Lerato L',
+  },
+  {
+    quote:
+      'One of the things I appreciate most about working with Tebogo is his willingness to learn and grow; he consistently brings dedication, a positive attitude, and a genuine desire to improve and contribute to any team.',
+    name: 'Matammela M',
+  },
+]
+
 const featuredSkills = [
   'React',
   'JavaScript',
@@ -39,6 +62,25 @@ const featuredSkills = [
 ]
 function Home() {
   const [skillsOpen, setSkillsOpen] = useState(false)
+  const [testimonialIndex, setTestimonialIndex] = useState(0)
+  const [testimonialPaused, setTestimonialPaused] = useState(false)
+
+  useEffect(() => {
+    if (testimonials.length < 2 || testimonialPaused) return undefined
+
+    const intervalId = window.setInterval(() => {
+      setTestimonialIndex((current) => (current + 1) % testimonials.length)
+    }, 4500)
+
+    return () => window.clearInterval(intervalId)
+  }, [testimonialPaused])
+
+  const changeTestimonial = (direction) => {
+    setTestimonialIndex(
+      (current) => (current + direction + testimonials.length) % testimonials.length,
+    )
+  }
+
   return (
     <>
       {/* Hero */}
@@ -108,6 +150,53 @@ function Home() {
               <p className="card__text">{item.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section
+        className="testimonials"
+        aria-label="Peer testimonials"
+        onMouseEnter={() => setTestimonialPaused(true)}
+        onMouseLeave={() => setTestimonialPaused(false)}
+        onFocus={() => setTestimonialPaused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setTestimonialPaused(false)
+          }
+        }}
+      >
+        <h2 className="section-title">Hear what his peers say about Tebogo</h2>
+        <figure className="testimonials__card" aria-live="polite">
+          <blockquote key={testimonialIndex} className="testimonials__quote">
+            “{testimonials[testimonialIndex].quote}”
+          </blockquote>
+          <figcaption key={`author-${testimonialIndex}`} className="testimonials__author">
+            <span className="testimonials__author-mark" aria-hidden="true">
+              {testimonials[testimonialIndex].name.charAt(0)}
+            </span>
+            <span>{testimonials[testimonialIndex].name}</span>
+          </figcaption>
+        </figure>
+        <div className="testimonials__controls">
+          <button
+            type="button"
+            className="testimonials__control"
+            onClick={() => changeTestimonial(-1)}
+            aria-label="Previous testimonial"
+          >
+            ‹
+          </button>
+          <span className="testimonials__count">
+            {testimonialIndex + 1} / {testimonials.length}
+          </span>
+          <button
+            type="button"
+            className="testimonials__control"
+            onClick={() => changeTestimonial(1)}
+            aria-label="Next testimonial"
+          >
+            ›
+          </button>
         </div>
       </section>
     </>
