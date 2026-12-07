@@ -21,6 +21,7 @@
   --glow: rgba(255, 106, 0, 0.45);
   --tint: rgba(255, 106, 0, 0.12);
   --tint-border: rgba(255, 106, 0, 0.4);
+  --tint-border: rgba(255, 106, 0, 0.4);
   --hex-opacity: 0.32;
   --wordmark: linear-gradient(90deg, #ffffff 0%, #ffd3b3 45%, #ff6a00 100%);
   --radius: 14px;
@@ -40,7 +41,6 @@
   --hex-opacity: 0.2;
   --wordmark: linear-gradient(90deg, #16161a 0%, #c2410c 55%, #ff6a00 100%);
 }
-
 html {
   scroll-behavior: smooth;
 }
@@ -60,7 +60,7 @@ main {
 a {
   text-decoration: none;
   color: inherit;
-}
+  }
 
 img {
   max-width: 100%;
