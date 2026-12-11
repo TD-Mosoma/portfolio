@@ -46,12 +46,12 @@ const testimonials = [
   {
     quote:
       'One of the things I appreciate most about working with Tebogo is his willingness to learn and grow; he consistently brings dedication, a positive attitude, and a genuine desire to improve and contribute to any team.',
-    name: 'Matammela M',
+    name: 'Matamela M',
   },
 ]
 
 const featuredSkills = [
-  'React',
+  'Problem solving',
   'JavaScript',
   'Business Analysis',
   'AI/ML',
